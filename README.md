@@ -109,6 +109,14 @@ npm run dev
 Then follow [Getting started](docs/getting-started.md#5-create-your-account) to
 create your account and API key and send your first email.
 
+**See both channels at once:** the [demo shop](examples/demo-shop) is a small
+React + Express app where clicking **Buy** sends an order email and rings the
+in-app bell. With NotifyHub running:
+
+```bash
+cd examples/demo-shop && npm install && npm run setup && npm run dev   # → http://localhost:5174
+```
+
 ### Production (Docker)
 
 Requirements: a Linux server with Docker. No Node.js needed.

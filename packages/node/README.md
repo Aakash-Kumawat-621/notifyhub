@@ -201,6 +201,12 @@ await nh.notifications.get(id, { timeoutMs: 2_000, maxRetries: 0, signal: contro
 | `nh.inbox.createToken(subscriberId)` | `POST /v1/inbox/tokens` |
 | `nh.apiKeys.current()` | `GET /v1/api-keys/current` |
 
+## Example
+
+[`examples/demo-shop`](../../examples/demo-shop) is a small Express + React
+shop: its backend uses this client to send an order email and an in-app
+message with one `trigger()` call, create inbox tokens and follow delivery.
+
 ## Development
 
 ```bash

@@ -12,6 +12,7 @@ your own server; your apps send notifications through its API.
 | Guide | Read it when you want to... |
 |---|---|
 | [Getting started](getting-started.md) | Install NotifyHub, run it, create an account and an API key, send your first email |
+| [Demo shop](../examples/demo-shop) | See email + in-app working together: click **Buy**, get an email and a bell notification |
 | [Self-hosting in production](self-hosting.md) | Deploy on a server with Docker: one command, HTTPS, updates, backups, security |
 | [Email providers](email-providers.md) | Connect Gmail, Brevo or any SMTP server; use **several providers with automatic failover** |
 | [In-app inbox](in-app-inbox.md) | Show a live notification inbox (bell icon) inside your own app |
@@ -39,7 +40,8 @@ your own server; your apps send notifications through its API.
 | Tracking | `GET /v1/notifications/:id` with full status history |
 | Tools | Swagger docs (`/docs`), queue dashboard (`/queues`), Mailpit (`:8025`) |
 | Node SDK | ✅ `notifyhub` in [`packages/node`](../packages/node): sends, tracking, inbox tokens, typed errors, safe retries (npm release with v0.1.0) |
-| Quality | ✅ CI on every pull request: lint, formatting, typecheck, unit + e2e tests, production Docker stack, Node and React SDKs ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) |
+| Examples | ✅ [Demo shop](../examples/demo-shop) (email + bell from one call, tested end to end in CI), [React inbox](../examples/react-inbox), [one-file inbox page](../examples/inbox-demo/index.html) |
+| Quality | ✅ CI on every pull request: lint, formatting, typecheck, unit + e2e tests, production Docker stack, Node and React SDKs, demo shop ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) |
 | Deployment | ✅ Production Docker image + compose file, automatic migrations, optional HTTPS (Caddy), backups |
 | Dashboard | Planned |
 | SMS, push, chat apps (Telegram, Slack…) | Not supported: NotifyHub is email + in-app only |

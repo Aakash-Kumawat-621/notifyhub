@@ -213,6 +213,8 @@ inbox.start();
 
 [`examples/react-inbox`](../../examples/react-inbox) is a complete Vite app
 with a backend that creates tokens and sends test notifications.
+[`examples/demo-shop`](../../examples/demo-shop) uses `<Bell />` in a small
+shop, next to an order email, and clicking a message opens its order.
 
 ## Development
 

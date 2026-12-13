@@ -200,6 +200,8 @@ Every open tab of the same user receives the events.
 
 ### Try it: the demo pages
 
+- [`examples/demo-shop`](../examples/demo-shop): a small shop where **Buy**
+  sends an order email and rings the bell, from one `trigger()` call.
 - [`examples/react-inbox`](../examples/react-inbox): a Vite + React app with
   `<Bell />`, a token backend and a "send me a test notification" button.
 - [`examples/inbox-demo/index.html`](../examples/inbox-demo/index.html): a
