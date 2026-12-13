@@ -74,7 +74,7 @@ export class InboxClient {
     if (!options.baseUrl || !/^https?:\/\//.test(options.baseUrl)) {
       throw new Error('baseUrl must start with http:// or https://');
     }
-    this.baseUrl = options.baseUrl.replace(/\/+$/, '');
+    this.baseUrl = trimTrailingSlashes(options.baseUrl);
     this.pageSize = Math.min(
       100,
       Math.max(1, options.pageSize ?? DEFAULT_PAGE_SIZE),
@@ -354,4 +354,11 @@ function mergeNewest(
 
 function toError(err: unknown): Error {
   return err instanceof Error ? err : new Error(String(err));
+}
+
+/** Drops trailing slashes. A loop, not /\/+$/: no slow cases on odd input. */
+function trimTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end--;
+  return url.slice(0, end);
 }
