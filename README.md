@@ -1,18 +1,59 @@
 # NotifyHub
 
-> An open-source, **self-hosted** notification platform. Run it on your own
-> server with one command; your apps send notifications with one API call, and
-> NotifyHub handles providers, templates, queuing, retries, failover and
-> delivery logs.
+**Self-hosted email and in-app notifications for your app:** run it on your
+own server with one Docker command, and send both with one API call.
 
 [![CI](https://github.com/imanali2237/notifyhub/actions/workflows/ci.yml/badge.svg)](https://github.com/imanali2237/notifyhub/actions/workflows/ci.yml)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+<p align="center">
+  <img src="docs/assets/demo.gif" width="640" alt="The demo shop: clicking Buy sends an order email and rings the in-app bell; the message appears in the bell and the email arrives in the mailbox">
+</p>
+<p align="center"><sub>The <a href="examples/demo-shop">demo shop</a>: one <code>trigger()</code> call sends the order email and rings the bell.</sub></p>
+
+## Quick start
+
+```bash
+git clone https://github.com/imanali2237/notifyhub.git && cd notifyhub
+npm install && cp .env.example .env && npm run dev   # NotifyHub on localhost:3000
+npm install notifyhub                                # then, in your app
+```
+
+```ts
+import { NotifyHub } from 'notifyhub';
+
+const nh = new NotifyHub({
+  apiKey: process.env.NOTIFYHUB_API_KEY!,
+  baseUrl: 'http://localhost:3000',
+});
+
+await nh.trigger({
+  event: 'order-shipped',
+  to: { subscriberId: 'user_123', email: 'sara@example.com' },
+  payload: { orderId: 'A42' },
+  channels: {
+    email: { subject: 'Order {{orderId}} shipped', text: 'It is on its way.' },
+    in_app: { title: 'Order {{orderId}} shipped', body: 'It is on its way.' },
+  },
+});
+```
+
+Needs Node.js 20.19+ and Docker. Every email lands in a local test inbox at
+http://localhost:8025 until you [connect a real provider](docs/email-providers.md). Next:
+[create your account and API key](docs/getting-started.md#5-create-your-account),
+add the bell to a React app with [`<Bell />`](packages/react/README.md), or
+[try the demo shop](examples/demo-shop).
+
+## Why NotifyHub
+
+- **Self-hosted.** Your server, your data, your email provider: credentials stay in your `.env`, and there is no per-message bill.
+- **Delivery you can rely on.** Queues, retries with backoff, failover between email providers (e.g. Brevo, then SMTP), idempotency keys, and the full history of every notification.
+- **A live in-app inbox.** Messages reach your users' browsers instantly over a WebSocket; `notifyhub-react` gives you a `<Bell />` with an unread badge in one line.
+- **Open source (MIT).** TypeScript, a typed Node SDK, tested end to end in CI, and documented.
+
+<details>
+<summary><b>Sending without the SDK</b> (any language, plain HTTP)</summary>
 
 ```bash
 curl -X POST http://localhost:3000/v1/email/send \
@@ -26,19 +67,9 @@ curl -X POST http://localhost:3000/v1/email/send \
   }'
 ```
 
-Or from Node.js with the [`notifyhub`](packages/node) client:
+All endpoints: [Sending notifications](docs/sending-notifications.md), or the Swagger docs at http://localhost:3000/docs.
 
-```ts
-import { NotifyHub } from 'notifyhub';
-
-const nh = new NotifyHub({ apiKey: process.env.NOTIFYHUB_API_KEY!, baseUrl: 'https://notify.example.com' });
-await nh.email.send({
-  to: { subscriberId: 'user_123', email: 'sara@example.com', name: 'Sara' },
-  subject: 'Order {{orderId}} shipped',
-  html: '<p>Hi {{subscriber.name}}, order <b>{{orderId}}</b> is on its way.</p>',
-  payload: { orderId: 'A42' },
-});
-```
+</details>
 
 ---
 
@@ -87,7 +118,9 @@ await nh.email.send({
 
 ---
 
-## Quick start
+## Running it
+
+### Development
 
 Requirements: Node.js 20.19+ / 22.12+ / 24+, Docker.
 
@@ -95,7 +128,7 @@ Requirements: Node.js 20.19+ / 22.12+ / 24+, Docker.
 git clone https://github.com/imanali2237/notifyhub.git
 cd notifyhub
 npm install
-cp .env.example .env        # then set OTP_SECRET and JWT_SECRET (openssl rand -hex 32)
+cp .env.example .env        # works as is locally; use real secrets anywhere else (openssl rand -hex 32)
 npm run dev
 ```
 
@@ -108,6 +141,14 @@ npm run dev
 
 Then follow [Getting started](docs/getting-started.md#5-create-your-account) to
 create your account and API key and send your first email.
+
+**See both channels at once:** the [demo shop](examples/demo-shop) is a small
+React + Express app where clicking **Buy** sends an order email and rings the
+in-app bell. With NotifyHub running:
+
+```bash
+cd examples/demo-shop && npm install && npm run setup && npm run dev   # → http://localhost:5174
+```
 
 ### Production (Docker)
 
@@ -166,11 +207,13 @@ and requests are still accepted while workers are down.
 ## Repository structure
 
 ```
-├── .github/workflows/ci.yml    # CI: lint, typecheck, tests, e2e, production Docker stack, Node + React SDKs
+├── .github/workflows/ci.yml    # CI: lint, typecheck, tests, e2e, production Docker stack, Node + React SDKs, demo shop
+├── .github/workflows/codeql.yml  # CodeQL security scanning
 ├── Dockerfile                  # Production image (API + worker + migrations)
 ├── docker/docker-compose.yml   # Development: PostgreSQL, MongoDB, Redis, Mailpit
 ├── docker/docker-compose.prod.yml  # Production: full stack, optional HTTPS (Caddy)
 ├── docs/                       # Guides (start at docs/README.md)
+├── examples/demo-shop/         # Demo: Buy sends an email and rings the bell (Express + React)
 ├── examples/inbox-demo/        # One-file live inbox page
 ├── examples/react-inbox/       # Vite + React app using notifyhub-react
 ├── packages/node/              # Node SDK: the `notifyhub` npm package
@@ -215,7 +258,7 @@ and requests are still accepted while workers are down.
 - [x] **Channels and providers:** provider registry, SMTP + Brevo with failover, in-app inbox (email and in-app are the only channels)
 - [x] **In-app and real-time:** Socket.IO gateway, inbox API, `notifyhub-react` (`<Bell />`, `<Inbox />`, hooks)
 - [ ] **Smart features:** subscribers, workflows, delays, digests, preferences, quiet hours, ~~rate limiting~~ ✅, outbound webhooks
-- [ ] **Dashboard and SDK:** Next.js dashboard, template editor, logs explorer, ~~`notifyhub` (Node SDK)~~ ✅ and ~~`notifyhub-react`~~ ✅ (npm release with v0.1.0), demo app
+- [ ] **Dashboard and SDK:** Next.js dashboard, template editor, logs explorer, ~~`notifyhub` (Node SDK)~~ ✅ and ~~`notifyhub-react`~~ ✅ (npm release with v0.1.0), ~~demo app~~ ✅
 - [ ] **Production polish:** ~~production Docker Compose + self-hosting guide~~ ✅, ~~load tests~~ ✅, ~~CI~~ ✅, OpenTelemetry, metrics, structured logging
 
 ---
