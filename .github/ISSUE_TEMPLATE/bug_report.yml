@@ -1,0 +1,86 @@
+name: Bug report
+description: Something in NotifyHub, the Node SDK or notifyhub-react doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! A clear report with steps to reproduce gets fixed much faster.
+
+        **Security problem?** Don't report it here: use [private reporting](https://github.com/imanali2237/notifyhub/security/advisories/new) instead (see SECURITY.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong. Include any error message exactly as shown.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The requests you sent (with secrets removed), the settings involved, what you clicked.
+      placeholder: |
+        1. Set EMAIL_PROVIDERS=brevo,smtp
+        2. POST /v1/events/trigger with ...
+        3. GET /v1/notifications/<id> shows ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Server (API or worker)
+        - Node SDK (notifyhub)
+        - React inbox (notifyhub-react)
+        - Docker / self-hosting setup
+        - Docs
+        - Examples / demo shop
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release (e.g. v0.1.0) or commit (`git rev-parse --short HEAD`). For the SDKs, the package version.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How do you run NotifyHub?
+      options:
+        - Production Docker setup (docker/docker-compose.prod.yml)
+        - Local development (npm run dev)
+        - Another way (describe below)
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version (`node -v`), Docker version, browser if it's about the inbox.
+      placeholder: Ubuntu 24.04, Node 24.22, Docker 28.1
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        API and worker logs from around the time of the problem (Docker: `docker compose -f docker/docker-compose.prod.yml logs api worker`).
+        **Remove API keys, passwords, tokens and email addresses first.**
+      render: text

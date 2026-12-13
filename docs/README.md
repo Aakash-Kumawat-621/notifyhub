@@ -22,6 +22,7 @@ your own server; your apps send notifications through its API.
 | [Configuration reference](configuration.md) | Look up **every** `.env` setting, its default and what it does |
 | [Queues and workers](queues-and-workers.md) | Understand retries, the queue dashboard, concurrency and scaling |
 | [Scaling](scaling.md) | Handle more traffic: tuning, more workers, more API instances, load balancer, capacity planning, measured performance |
+| [Contributing](../CONTRIBUTING.md) | Set up a development copy, run the checks, open a good pull request |
 | [Adding an email provider](contributing/adding-a-provider.md) | Contribute a new email provider (e.g. Amazon SES) |
 | [Architecture](architecture.md) | The full design and roadmap |
 

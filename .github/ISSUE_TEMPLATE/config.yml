@@ -1,0 +1,9 @@
+# Only the bug report and feature request forms, no blank issues.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/imanali2237/notifyhub/security/advisories/new
+    about: Please report security problems privately, never in a public issue. See SECURITY.md.
+  - name: Question or help with setup
+    url: https://github.com/imanali2237/notifyhub/blob/main/docs/README.md
+    about: Most setup questions are answered in the docs (getting started, self-hosting, configuration). Still stuck? Open a bug report.
