@@ -35,6 +35,7 @@ your own server; your apps send notifications through its API.
 | In-app inbox | ✅ `POST /v1/in-app/send`, subscriber tokens, inbox API, live WebSocket (`/inbox`), demo pages |
 | React inbox | ✅ `notifyhub-react` in [`packages/react`](../packages/react): `<Bell />`, `<Inbox />`, hooks, themes, token refresh (npm release with v0.1.0) |
 | Reliability | Queue per channel, retries with exponential backoff, dead-letter queue, idempotency keys |
+| Security checks | ✅ CodeQL scanning on every pull request; Dependabot updates (releases 14+ days old, advisories right away); see [SECURITY.md](../SECURITY.md) |
 | Tracking | `GET /v1/notifications/:id` with full status history |
 | Tools | Swagger docs (`/docs`), queue dashboard (`/queues`), Mailpit (`:8025`) |
 | Node SDK | ✅ `notifyhub` in [`packages/node`](../packages/node): sends, tracking, inbox tokens, typed errors, safe retries (npm release with v0.1.0) |
