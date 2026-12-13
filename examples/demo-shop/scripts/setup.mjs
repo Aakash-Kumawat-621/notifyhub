@@ -5,7 +5,8 @@
 // Logs in to your NotifyHub account, or creates it if your server has none
 // yet (the first account becomes the admin). For CI or scripts, pass the
 // login as NOTIFYHUB_ADMIN_EMAIL and NOTIFYHUB_ADMIN_PASSWORD.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { NotifyHub } from 'notifyhub';
 
@@ -218,10 +219,19 @@ function askHidden(prompt) {
   });
 }
 
+/** The .env file's text, or '' if there is none yet. */
+function readEnvText() {
+  try {
+    return readFileSync(ENV_FILE, 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') return '';
+    throw err;
+  }
+}
+
 function readEnvFile() {
-  if (!existsSync(ENV_FILE)) return {};
   return Object.fromEntries(
-    readFileSync(ENV_FILE, 'utf8')
+    readEnvText()
       .split('\n')
       .map((line) => line.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/))
       .filter(Boolean)
@@ -231,16 +241,28 @@ function readEnvFile() {
 
 /** Sets these keys in .env, keeping every other line. Readable by you only. */
 function writeEnv(values) {
-  const text = existsSync(ENV_FILE)
-    ? readFileSync(ENV_FILE, 'utf8').trimEnd()
-    : '';
+  const text = readEnvText().trimEnd();
   const lines = text ? text.split('\n') : [];
   for (const [key, value] of Object.entries(values)) {
     const i = lines.findIndex((line) => line.startsWith(`${key}=`));
     if (i >= 0) lines[i] = `${key}=${value}`;
     else lines.push(`${key}=${value}`);
   }
-  writeFileSync(ENV_FILE, `${lines.join('\n')}\n`, { mode: 0o600 });
+  // Write a new private file and rename it over .env in one step: .env is
+  // never half-written, an existing .env that others could read becomes
+  // private, and a file or link put in its place is replaced, not followed.
+  // 'wx' refuses to reuse an existing temporary file.
+  const tmp = new URL(
+    `../.env.${randomBytes(6).toString('hex')}.tmp`,
+    import.meta.url,
+  );
+  try {
+    writeFileSync(tmp, `${lines.join('\n')}\n`, { mode: 0o600, flag: 'wx' });
+    renameSync(tmp, ENV_FILE);
+  } catch (err) {
+    rmSync(tmp, { force: true });
+    throw err;
+  }
 }
 
 function fail(message) {
