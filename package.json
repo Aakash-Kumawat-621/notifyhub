@@ -91,7 +91,7 @@
   "overrides": {
     "ws": "8.23.0",
     "@nestjs/cli": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     },
     "@prisma/config": {
       "effect": "3.22.4"
