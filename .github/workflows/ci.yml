@@ -359,3 +359,101 @@ jobs:
       - name: Server logs (on failure)
         if: failure()
         run: tail -n 100 "$RUNNER_TEMP/api.log" "$RUNNER_TEMP/worker.log"
+
+  # The demo shop (examples/demo-shop) end to end: its backend uses the Node
+  # SDK, its inbox uses notifyhub-react, and one "Buy" must deliver an email
+  # (to Mailpit) and a live in-app message.
+  demo:
+    name: Demo shop
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: notifyhub
+          POSTGRES_PASSWORD: notifyhub
+          POSTGRES_DB: notifyhub
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U notifyhub -d notifyhub"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+      mongo:
+        image: mongo:7
+        env:
+          MONGO_INITDB_ROOT_USERNAME: notifyhub
+          MONGO_INITDB_ROOT_PASSWORD: notifyhub
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+      mailpit:
+        image: axllent/mailpit:v1.21
+        ports: ["1025:1025", "8025:8025"] # SMTP, and the API the test reads
+    env:
+      DATABASE_URL: postgresql://notifyhub:notifyhub@localhost:5432/notifyhub
+      MONGO_URI: mongodb://notifyhub:notifyhub@localhost:27017/notifyhub?authSource=admin
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      # Test-only values, not real secrets.
+      OTP_SECRET: ci-only-otp-secret-not-used-anywhere-else-0000
+      JWT_SECRET: ci-only-jwt-secret-not-used-anywhere-else-0000
+      EMAIL_PROVIDERS: smtp
+      SMTP_HOST: localhost
+      SMTP_PORT: "1025"
+      SMTP_FROM: NotifyHub CI <ci@notifyhub.local>
+      EMAIL_VERIFICATION_REQUIRED: "false"
+    defaults:
+      run:
+        working-directory: examples/demo-shop
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/node/package-lock.json
+            packages/react/package-lock.json
+            examples/demo-shop/package-lock.json
+
+      # As for someone who just cloned the repo: postinstall builds the
+      # Node and React packages the demo links to.
+      - run: npm ci
+      - run: npm run build
+
+      - name: Start the API and worker
+        working-directory: .
+        run: |
+          npm ci
+          npx prisma migrate deploy
+          npm run build
+          nohup node dist/main.js > "$RUNNER_TEMP/api.log" 2>&1 &
+          nohup node dist/worker.js > "$RUNNER_TEMP/worker.log" 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -sf http://localhost:3000/health; then echo; exit 0; fi
+            sleep 1
+          done
+          echo "API did not become healthy in time"
+          exit 1
+
+      - name: npm run setup (creates the account and an API key, writes .env)
+        run: npm run setup
+        env:
+          NOTIFYHUB_ADMIN_EMAIL: ci@example.com
+          NOTIFYHUB_ADMIN_PASSWORD: ci-password-123
+
+      - name: Buy something; check the email and the bell
+        run: npm test
+
+      - name: Server logs (on failure)
+        if: failure()
+        run: tail -n 100 "$RUNNER_TEMP/api.log" "$RUNNER_TEMP/worker.log"
