@@ -174,11 +174,13 @@ and requests are still accepted while workers are down.
 ## Repository structure
 
 ```
-├── .github/workflows/ci.yml    # CI: lint, typecheck, tests, e2e, production Docker stack, Node + React SDKs
+├── .github/workflows/ci.yml    # CI: lint, typecheck, tests, e2e, production Docker stack, Node + React SDKs, demo shop
+├── .github/workflows/codeql.yml  # CodeQL security scanning
 ├── Dockerfile                  # Production image (API + worker + migrations)
 ├── docker/docker-compose.yml   # Development: PostgreSQL, MongoDB, Redis, Mailpit
 ├── docker/docker-compose.prod.yml  # Production: full stack, optional HTTPS (Caddy)
 ├── docs/                       # Guides (start at docs/README.md)
+├── examples/demo-shop/         # Demo: Buy sends an email and rings the bell (Express + React)
 ├── examples/inbox-demo/        # One-file live inbox page
 ├── examples/react-inbox/       # Vite + React app using notifyhub-react
 ├── packages/node/              # Node SDK: the `notifyhub` npm package
@@ -223,7 +225,7 @@ and requests are still accepted while workers are down.
 - [x] **Channels and providers:** provider registry, SMTP + Brevo with failover, in-app inbox (email and in-app are the only channels)
 - [x] **In-app and real-time:** Socket.IO gateway, inbox API, `notifyhub-react` (`<Bell />`, `<Inbox />`, hooks)
 - [ ] **Smart features:** subscribers, workflows, delays, digests, preferences, quiet hours, ~~rate limiting~~ ✅, outbound webhooks
-- [ ] **Dashboard and SDK:** Next.js dashboard, template editor, logs explorer, ~~`notifyhub` (Node SDK)~~ ✅ and ~~`notifyhub-react`~~ ✅ (npm release with v0.1.0), demo app
+- [ ] **Dashboard and SDK:** Next.js dashboard, template editor, logs explorer, ~~`notifyhub` (Node SDK)~~ ✅ and ~~`notifyhub-react`~~ ✅ (npm release with v0.1.0), ~~demo app~~ ✅
 - [ ] **Production polish:** ~~production Docker Compose + self-hosting guide~~ ✅, ~~load tests~~ ✅, ~~CI~~ ✅, OpenTelemetry, metrics, structured logging
 
 ---
