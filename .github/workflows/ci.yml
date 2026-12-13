@@ -1,5 +1,5 @@
 # Runs on every pull request and every push to main.
-# Five jobs run in parallel; a PR should only be merged when all are green.
+# Six jobs run in parallel; a PR should only be merged when all are green.
 #
 #   checks   lint, formatting, typecheck, unit tests, build
 #   e2e      end-to-end tests against real PostgreSQL, MongoDB and Redis
@@ -11,6 +11,8 @@
 #   react    the React inbox (packages/react): typecheck, tests, build, the
 #            example Vite app, and integration tests with real WebSockets
 #            against a running API + worker
+#   demo     the demo shop (examples/demo-shop) from a clean install:
+#            setup, build, and a Buy that must deliver the email and the bell
 name: CI
 
 on:
