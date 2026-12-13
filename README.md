@@ -265,15 +265,11 @@ and requests are still accepted while workers are down.
 
 ## Contributing
 
-1. Fork the repo and create a branch: `git checkout -b feat/my-feature`
-2. Commit using [Conventional Commits](https://www.conventionalcommits.org/): `feat(providers): add SES email provider`
-3. Make sure these pass (CI runs the same checks on every pull request):
-   `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run test:e2e`
-   (changing an SDK? also `npm test` and `npm run typecheck` in `packages/node` or `packages/react`)
-4. **Update the docs** for anything that changes setup, configuration or the API (see [docs/README.md](docs/README.md#keeping-these-docs-up-to-date))
-5. Open a pull request
-
-Adding a provider or channel? Start with [the contributor guide](docs/contributing/adding-a-provider.md).
+Bug reports, fixes, docs and new **email providers** are welcome; new channels
+(SMS, push, chat) are out of scope. Setup, the checks to run, commit style and
+the "update the docs" rule are in **[CONTRIBUTING.md](CONTRIBUTING.md)**. New
+here? Look for issues labelled
+[`good first issue`](https://github.com/imanali2237/notifyhub/labels/good%20first%20issue).
 
 ---
 
