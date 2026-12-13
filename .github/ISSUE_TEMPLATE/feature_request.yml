@@ -1,0 +1,53 @@
+name: Feature request
+description: Suggest an improvement to NotifyHub, the SDKs, the inbox or the docs.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NotifyHub supports **email and in-app notifications only**. Requests for new channels (SMS, push, chat apps) will be closed. New **email providers** (Amazon SES, Mailgun, Postmark…) are welcome.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What you're trying to do and what gets in the way today.
+      placeholder: When a provider rejects an address, I want to ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+      description: How you imagine it working. An example request, setting or component is great.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Workarounds you use today, or other ways to solve it.
+
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Server (API or worker)
+        - Email providers
+        - In-app inbox
+        - Node SDK (notifyhub)
+        - React inbox (notifyhub-react)
+        - Self-hosting / Docker
+        - Docs
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to work on this myself (see CONTRIBUTING.md)
