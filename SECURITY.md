@@ -112,3 +112,6 @@ Security measures already built in, for reference:
   `X-Powered-By` banner
 - The production Docker setup keeps databases off the public network,
   requires a Redis password and runs the app as a non-root user
+- Dependencies are watched by Dependabot (updates are proposed once a
+  release is 14 days old; known advisories right away), and every pull
+  request is scanned with CodeQL
