@@ -56,6 +56,29 @@ describe('InboxClient', () => {
     client.stop();
   });
 
+  it('drops trailing slashes from baseUrl, quickly even for very many', async () => {
+    const options = {
+      getToken: async () => 'tok',
+      fetch: fakeServer({}).fetch,
+      socketFactory: fakeSocketFactory().factory,
+    };
+    // The old /\/+$/ took ~10 s on this (many slashes, then not the end).
+    const started = performance.now();
+    new InboxClient({ ...options, baseUrl: `${BASE}${'/'.repeat(100_000)}x` });
+    expect(performance.now() - started).toBeLessThan(50);
+
+    const { factory, sockets } = fakeSocketFactory();
+    const client = new InboxClient({
+      ...options,
+      socketFactory: factory,
+      baseUrl: `${BASE}///`,
+    });
+    client.start();
+    await flush();
+    expect(sockets[0].url).toBe(`${BASE}/inbox`);
+    client.stop();
+  });
+
   it('a live notification is added on top with the new unread count (once)', async () => {
     const { client, sockets } = setup();
     client.start();

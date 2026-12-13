@@ -47,7 +47,8 @@ export class NotificationsService {
   /** Tenant-scoped read: another tenant's id simply isn't found. */
   findForTenant(tenantId: string, id: string) {
     if (!isValidObjectId(id)) return null;
-    return this.model.findOne({ _id: id, tenantId }).lean();
+    // $eq: `id` is matched as a value, never read as a query operator.
+    return this.model.findOne({ _id: { $eq: id }, tenantId }).lean();
   }
 
   /** All notifications (one per channel) created by one trigger. */

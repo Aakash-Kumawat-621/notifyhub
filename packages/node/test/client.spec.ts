@@ -94,6 +94,26 @@ describe('constructor', () => {
     ).toThrow(/baseUrl/);
   });
 
+  it('drops trailing slashes from baseUrl, quickly even for very many', async () => {
+    const { fetch, calls } = mockFetch({ body: QUEUED });
+    // The old /\/+$/ took ~10 s on this (many slashes, then not the end).
+    const started = performance.now();
+    new NotifyHub({
+      apiKey: 'k',
+      baseUrl: `${BASE}${'/'.repeat(100_000)}x`,
+      fetch,
+    });
+    expect(performance.now() - started).toBeLessThan(50);
+
+    const nh = new NotifyHub({ apiKey: 'k', baseUrl: `${BASE}///`, fetch });
+    await nh.inApp.send({
+      to: { subscriberId: 'u1' },
+      title: 'Hi',
+      body: 'Hello',
+    });
+    expect(calls[0].url).toBe(`${BASE}/v1/in-app/send`);
+  });
+
   it('refuses to run in a browser (the API key would leak)', () => {
     const g = globalThis as { window?: unknown };
     g.window = {};

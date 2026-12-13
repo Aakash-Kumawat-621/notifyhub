@@ -13,13 +13,11 @@ import { NotifyHub } from 'notifyhub';
 const ENV_FILE = new URL('../.env', import.meta.url);
 const env = readEnvFile();
 const setting = (key, fallback) => process.env[key] ?? env[key] ?? fallback;
-const url = setting('NOTIFYHUB_URL', 'http://localhost:3000').replace(
-  /\/+$/,
-  '',
+const url = trimTrailingSlashes(
+  setting('NOTIFYHUB_URL', 'http://localhost:3000'),
 );
-const mailpitUrl = setting('MAILPIT_URL', 'http://localhost:8025').replace(
-  /\/+$/,
-  '',
+const mailpitUrl = trimTrailingSlashes(
+  setting('MAILPIT_URL', 'http://localhost:8025'),
 );
 
 async function main() {
@@ -263,6 +261,13 @@ function writeEnv(values) {
     rmSync(tmp, { force: true });
     throw err;
   }
+}
+
+/** Drops trailing slashes. A loop, not /\/+$/: no slow cases on odd input. */
+function trimTrailingSlashes(value) {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === '/') end--;
+  return value.slice(0, end);
 }
 
 function fail(message) {

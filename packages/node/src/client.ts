@@ -92,7 +92,7 @@ export class NotifyHub {
 
     this.http = {
       apiKey: options.apiKey,
-      baseUrl: options.baseUrl.replace(/\/+$/, ''),
+      baseUrl: trimTrailingSlashes(options.baseUrl),
       timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
       maxRetries: options.maxRetries ?? DEFAULT_MAX_RETRIES,
       fetch: fetchImpl,
@@ -167,4 +167,11 @@ export class NotifyHub {
   ): Promise<T> {
     return request<T>(this.http, { method: 'POST', path, body, ...options });
   }
+}
+
+/** Drops trailing slashes. A loop, not /\/+$/: no slow cases on odd input. */
+function trimTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end--;
+  return url.slice(0, end);
 }
