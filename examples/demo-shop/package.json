@@ -1,0 +1,27 @@
+{
+  "name": "notifyhub-demo-shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/build-packages.mjs",
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently --names backend,web --kill-others \"node --env-file-if-exists=.env server/index.mjs\" \"vite\"",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --env-file-if-exists=.env --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "notifyhub": "file:../../packages/node",
+    "notifyhub-react": "file:../../packages/react",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "concurrently": "9.2.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.6"
+  }
+}
