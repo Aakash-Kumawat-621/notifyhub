@@ -96,6 +96,7 @@
     "@prisma/config": {
       "effect": "3.22.4"
     },
-    "engine.io": "6.6.13"
+    "engine.io": "6.6.13",
+    "cross-spawn": "7.1.2"
   }
 }
