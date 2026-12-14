@@ -4,7 +4,9 @@
 own server with one Docker command, and send both with one API call.
 
 [![CI](https://github.com/imanali2237/notifyhub/actions/workflows/ci.yml/badge.svg)](https://github.com/imanali2237/notifyhub/actions/workflows/ci.yml)
-![Status](https://img.shields.io/badge/status-in%20development-orange)
+[![Release](https://img.shields.io/github/v/release/imanali2237/notifyhub)](https://github.com/imanali2237/notifyhub/releases)
+[![npm: notifyhub](https://img.shields.io/npm/v/notifyhub?label=notifyhub)](https://www.npmjs.com/package/notifyhub)
+[![npm: notifyhub-react](https://img.shields.io/npm/v/notifyhub-react?label=notifyhub-react)](https://www.npmjs.com/package/notifyhub-react)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <p align="center">
@@ -89,6 +91,7 @@ All endpoints: [Sending notifications](docs/sending-notifications.md), or the Sw
 | [Scaling](docs/scaling.md) | More workers and API instances, load balancing, capacity planning — **tested at 20,000 notifications/min** |
 | [Adding a provider or channel](docs/contributing/adding-a-provider.md) | Contributor guide |
 | [Architecture](docs/architecture.md) | Full design and roadmap |
+| [Changelog](CHANGELOG.md) | What's in each release, known limitations, upgrade notes |
 
 ---
 
@@ -258,7 +261,7 @@ and requests are still accepted while workers are down.
 - [x] **Channels and providers:** provider registry, SMTP + Brevo with failover, in-app inbox (email and in-app are the only channels)
 - [x] **In-app and real-time:** Socket.IO gateway, inbox API, `notifyhub-react` (`<Bell />`, `<Inbox />`, hooks)
 - [ ] **Smart features:** subscribers, workflows, delays, digests, preferences, quiet hours, ~~rate limiting~~ ✅, outbound webhooks
-- [ ] **Dashboard and SDK:** Next.js dashboard, template editor, logs explorer, ~~`notifyhub` (Node SDK)~~ ✅ and ~~`notifyhub-react`~~ ✅ (npm release with v0.1.0), ~~demo app~~ ✅
+- [ ] **Dashboard and SDK:** Next.js dashboard, template editor, logs explorer, ~~`notifyhub` (Node SDK)~~ ✅ and ~~`notifyhub-react`~~ ✅ (on npm), ~~demo app~~ ✅
 - [ ] **Production polish:** ~~production Docker Compose + self-hosting guide~~ ✅, ~~load tests~~ ✅, ~~CI~~ ✅, OpenTelemetry, metrics, structured logging
 
 ---

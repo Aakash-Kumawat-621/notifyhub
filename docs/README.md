@@ -3,9 +3,9 @@
 NotifyHub is an open-source, self-hosted notification platform. You run it on
 your own server; your apps send notifications through its API.
 
-> **Status:** in development. These docs describe what is **built today**.
-> Planned features are listed in the [roadmap](architecture.md#11-roadmap)
-> and are added here only once they work.
+> **Version 0.1.0**, the first release ([changelog](../CHANGELOG.md)). These
+> docs describe what is **built today**. Planned features are listed in the
+> [roadmap](architecture.md#11-roadmap) and are added here only once they work.
 
 ## Guides
 
@@ -35,12 +35,12 @@ your own server; your apps send notifications through its API.
 | Email | ✅ `POST /v1/events/trigger` and `POST /v1/email/send` |
 | Email providers | ✅ SMTP (Gmail, Mailpit, any server), Brevo — with failover |
 | In-app inbox | ✅ `POST /v1/in-app/send`, subscriber tokens, inbox API, live WebSocket (`/inbox`), demo pages |
-| React inbox | ✅ `notifyhub-react` in [`packages/react`](../packages/react): `<Bell />`, `<Inbox />`, hooks, themes, token refresh (npm release with v0.1.0) |
+| React inbox | ✅ `notifyhub-react` in [`packages/react`](../packages/react): `<Bell />`, `<Inbox />`, hooks, themes, token refresh, [on npm](https://www.npmjs.com/package/notifyhub-react) |
 | Reliability | Queue per channel, retries with exponential backoff, dead-letter queue, idempotency keys |
 | Security checks | ✅ CodeQL scanning on every pull request; Dependabot updates (releases 14+ days old, advisories right away); see [SECURITY.md](../SECURITY.md) |
 | Tracking | `GET /v1/notifications/:id` with full status history |
 | Tools | Swagger docs (`/docs`), queue dashboard (`/queues`), Mailpit (`:8025`) |
-| Node SDK | ✅ `notifyhub` in [`packages/node`](../packages/node): sends, tracking, inbox tokens, typed errors, safe retries (npm release with v0.1.0) |
+| Node SDK | ✅ `notifyhub` in [`packages/node`](../packages/node): sends, tracking, inbox tokens, typed errors, safe retries, [on npm](https://www.npmjs.com/package/notifyhub) |
 | Examples | ✅ [Demo shop](../examples/demo-shop) (email + bell from one call, tested end to end in CI), [React inbox](../examples/react-inbox), [one-file inbox page](../examples/inbox-demo/index.html) |
 | Quality | ✅ CI on every pull request: lint, formatting, typecheck, unit + e2e tests, production Docker stack, Node and React SDKs, demo shop ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) |
 | Deployment | ✅ Production Docker image + compose file, automatic migrations, optional HTTPS (Caddy), backups |

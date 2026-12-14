@@ -511,8 +511,8 @@ Free-tier limits of third-party providers (Brevo, Gmail, ...) change over time, 
 - [ ] Logs explorer with filters (status, channel, subscriber, date)
 - [ ] Stats: sent / failed / delivery rate per channel
 - [x] `notifyhub` Node SDK (`packages/node`): typed sends, tracking, inbox tokens, typed errors, retries with idempotency, ESM + CJS, tested in CI
-- [ ] Publish `notifyhub` to npm (with the v0.1.0 release)
-- [ ] `examples/demo-shop` using the SDK end to end
+- [x] Publish `notifyhub` and `notifyhub-react` to npm (v0.1.0)
+- [x] `examples/demo-shop` using the SDK end to end
 
 ### Phase 7 — Production polish (Week 12)
 - [ ] OpenTelemetry tracing across API → queue → worker
