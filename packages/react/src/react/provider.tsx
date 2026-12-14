@@ -20,7 +20,7 @@ export interface NotifyHubProviderProps {
    * the token is about to expire or is refused. Never put an API key here.
    */
   getToken: GetToken;
-  /** Messages per page. Default 20. */
+  /** Messages per page. Default 20 (max 100). */
   pageSize?: number;
   /** `auto` (default) follows the OS setting; or force `light` / `dark`. */
   theme?: Theme;

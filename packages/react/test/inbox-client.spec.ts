@@ -62,7 +62,7 @@ describe('InboxClient', () => {
       fetch: fakeServer({}).fetch,
       socketFactory: fakeSocketFactory().factory,
     };
-    // The old /\/+$/ took ~10 s on this (many slashes, then not the end).
+    // A regex like /\/+$/ takes seconds on this input (many slashes, then not the end).
     const started = performance.now();
     new InboxClient({ ...options, baseUrl: `${BASE}${'/'.repeat(100_000)}x` });
     expect(performance.now() - started).toBeLessThan(50);
