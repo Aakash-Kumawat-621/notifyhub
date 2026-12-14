@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { INestApplication } from '@nestjs/common';
 import {
   DocumentBuilder,
@@ -12,6 +13,11 @@ import {
   SUBSCRIBER_SECURITY,
 } from './swagger.constants.js';
 
+// The same path from src/ and from dist/: both are one level below the root.
+const { version: VERSION } = JSON.parse(
+  readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'),
+) as { version: string };
+
 const DESCRIPTION = `
 Plug-and-play notification platform. Your backend triggers an event once;
 NotifyHub queues it, renders templates, sends it on each channel, retries
@@ -20,7 +26,7 @@ failures and logs every status change.
 ### Three ways to authenticate
 | Who | How | Used for |
 |---|---|---|
-| **A person** using the dashboard | \`Authorization: Bearer <accessToken>\` from \`POST /v1/auth/login\` | Managing API keys (and later templates, providers…) |
+| **A person** using the dashboard | \`Authorization: Bearer <accessToken>\` from \`POST /v1/auth/login\` | Managing API keys |
 | **Your app's backend** / the SDK | \`${API_KEY_HEADER}: nh_live_…\` from \`POST /v1/api-keys\` | Sending notifications, reading their status, creating subscriber tokens |
 | **Your user's browser** (inbox UI) | \`Authorization: Bearer <token>\` from \`POST /v1/inbox/tokens\` | Reading their own in-app inbox |
 
@@ -37,7 +43,7 @@ export function buildSwaggerDocument(app: INestApplication): OpenAPIObject {
   const config = new DocumentBuilder()
     .setTitle('NotifyHub API')
     .setDescription(DESCRIPTION)
-    .setVersion('1.0')
+    .setVersion(VERSION)
     .addBearerAuth(
       {
         type: 'http',
