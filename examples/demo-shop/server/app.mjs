@@ -2,13 +2,13 @@
 // never in the browser.
 import { randomBytes } from 'node:crypto';
 import express from 'express';
-import { NotifyHubError } from 'notifyhub';
+import { NotifyHubError } from '@notifyhub/node';
 import { orderPlaced } from './order-notification.mjs';
 import { findProduct, products } from './products.mjs';
 
 /**
  * @param {object} options
- * @param {import('notifyhub').NotifyHub} options.nh  the Node SDK client
+ * @param {import('@notifyhub/node').NotifyHub} options.nh  the Node SDK client
  * @param {{ id: string, name: string, email: string }} options.customer
  *        the "logged-in" user (a real shop would take it from the session)
  * @param {string} options.notifyhubUrl  where the browser reaches NotifyHub

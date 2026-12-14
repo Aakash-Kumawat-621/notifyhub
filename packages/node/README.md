@@ -11,7 +11,7 @@ notifications from your backend with one call.
 - ESM and CommonJS, Node.js 20+
 
 ```bash
-npm install notifyhub
+npm install @notifyhub/node
 ```
 
 > **Server only.** The client uses an API key, which must never reach a
@@ -21,7 +21,7 @@ npm install notifyhub
 ## Quick start
 
 ```ts
-import { NotifyHub } from 'notifyhub';
+import { NotifyHub } from '@notifyhub/node';
 
 const nh = new NotifyHub({
   apiKey: process.env.NOTIFYHUB_API_KEY!, // nh_live_... or nh_test_...
@@ -36,7 +36,7 @@ await nh.email.send({
 });
 ```
 
-CommonJS works too: `const { NotifyHub } = require('notifyhub');`
+CommonJS works too: `const { NotifyHub } = require('@notifyhub/node');`
 
 Don't have a server yet? See [Getting started](https://github.com/imanali2237/notifyhub/blob/main/docs/getting-started.md)
 to run one and create an API key.
@@ -131,7 +131,7 @@ app.get('/api/notifyhub-token', requireLogin, async (req, res) => {
 });
 ```
 
-In React, hand this endpoint to [`notifyhub-react`](https://github.com/imanali2237/notifyhub/tree/main/packages/react)'s
+In React, hand this endpoint to [`@notifyhub/react`](https://github.com/imanali2237/notifyhub/tree/main/packages/react)'s
 `getToken` and drop in `<Bell />`. Otherwise the browser uses the token as
 `Authorization: Bearer <token>` for the inbox API and as `auth: { token }` on
 the `/inbox` WebSocket. See the
@@ -159,7 +159,7 @@ to wherever the redirect points. A `3xx` answer throws a `NotifyHubError`
 e.g. `https://` instead of `http://`.
 
 ```ts
-import { NotifyHub, RateLimitError, ValidationError } from 'notifyhub';
+import { NotifyHub, RateLimitError, ValidationError } from '@notifyhub/node';
 
 try {
   await nh.email.send(input);

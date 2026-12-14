@@ -1,5 +1,5 @@
 {
-  "name": "notifyhub-react",
+  "name": "@notifyhub/react",
   "version": "0.1.0",
   "description": "React notification inbox for NotifyHub, the self-hosted notification platform: a live bell with unread badge, an inbox list, and headless hooks.",
   "license": "MIT",

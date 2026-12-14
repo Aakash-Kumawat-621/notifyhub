@@ -5,7 +5,7 @@ All notable changes to NotifyHub are listed here. Versions follow
 versions (0.2, 0.3…) may contain breaking changes; they are always listed
 under **Upgrading**.
 
-The server, the Node SDK (`notifyhub`) and the React inbox (`notifyhub-react`)
+The server, the Node SDK (`@notifyhub/node`) and the React inbox (`@notifyhub/react`)
 are released together with the same version number.
 
 ## [0.1.0] - 2026-12-14
@@ -42,7 +42,7 @@ The first public release.
 - **Tools:** Swagger API docs (`/docs`), a queue dashboard (`/queues`), and
   Mailpit for local email testing.
 
-### Node SDK: `notifyhub` 0.1.0
+### Node SDK: `@notifyhub/node` 0.1.0
 
 - `nh.trigger()`, `nh.email.send()`, `nh.inApp.send()`,
   `nh.notifications.get()`, `nh.inbox.createToken()`, `nh.apiKeys.current()`
@@ -50,7 +50,7 @@ The first public release.
   automatic retries that are safe because every send carries an idempotency key
 - No dependencies; ESM and CommonJS; Node.js 20+
 
-### React inbox: `notifyhub-react` 0.1.0
+### React inbox: `@notifyhub/react` 0.1.0
 
 - `<Bell />`: a bell with a live unread badge that opens the inbox
 - `<Inbox />`, plus `useNotifications()` and `useUnreadCount()` hooks for your

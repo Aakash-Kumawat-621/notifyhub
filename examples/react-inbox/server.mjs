@@ -1,7 +1,7 @@
 // The "your backend" part of the example: it holds the API key and gives the
 // browser a subscriber token. A real app would use its own logged-in user.
 import { createServer } from 'node:http';
-import { NotifyHub, NotifyHubError } from 'notifyhub';
+import { NotifyHub, NotifyHubError } from '@notifyhub/node';
 
 const { NOTIFYHUB_URL = 'http://localhost:3000', NOTIFYHUB_API_KEY } =
   process.env;

@@ -1,4 +1,4 @@
-import { Bell, NotifyHubProvider } from 'notifyhub-react';
+import { Bell, NotifyHubProvider } from '@notifyhub/react';
 import { useEffect, useState } from 'react';
 import { api, type Session } from './api';
 import { OrderPage } from './OrderPage';
