@@ -1,9 +1,16 @@
 # Dependabot opens pull requests for dependency updates; CI runs on them as
 # on any other pull request, and a maintainer reviews and merges them.
 #
+# Only minor and patch updates are proposed, grouped into one pull request
+# per ecosystem. Major versions (TypeScript 7, a new Node.js line...) can
+# break things and are upgraded on purpose, on their own branch, so they are
+# ignored here. The Docker image stays on the Node.js LTS line it uses.
+#
 # cooldown: a new release is only proposed once it is 14 days old, so a
 # compromised or broken release has time to be noticed and pulled first.
-# (Security updates, for known advisories, are not delayed.)
+#
+# None of this delays security updates: fixes for known advisories (Dependabot
+# alerts) are still opened right away, majors included.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -16,11 +23,12 @@ updates:
       interval: weekly
     cooldown:
       default-days: 14
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
     groups:
-      # One pull request per directory for all minor and patch updates.
       minor-and-patch:
         update-types: [minor, patch]
-    open-pull-requests-limit: 10
 
   - package-ecosystem: github-actions
     directory: /
@@ -28,6 +36,12 @@ updates:
       interval: weekly
     cooldown:
       default-days: 14
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
+    groups:
+      actions:
+        update-types: [minor, patch]
 
   - package-ecosystem: docker
     directory: /
@@ -35,3 +49,6 @@ updates:
       interval: weekly
     cooldown:
       default-days: 14
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
