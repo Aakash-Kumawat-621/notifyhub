@@ -66,7 +66,7 @@ your apps ──►   API #1      API #2      API #3        ◄── browsers (
 
 Watch these three things:
 
-1. **The queue dashboard** (`http://your-server:3000/queues`): the **Waiting**
+1. **The queue dashboard** (`https://notify.example.com/queues`, or `http://localhost:3000/queues` on the server): the **Waiting**
    count of each queue. Near zero = workers keep up. Growing = workers are
    too slow for the incoming rate.
 2. **Delivery delay**: in `GET /v1/notifications/:id`, compare `createdAt`

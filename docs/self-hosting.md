@@ -22,7 +22,7 @@ and optionally Caddy for automatic HTTPS.
 
 | Container | Does | Reachable from outside? |
 |---|---|---|
-| `api` | REST API, Swagger (`/docs`), queue dashboard (`/queues`), inbox WebSocket (`/inbox`) | Yes, on `API_PORT` (default `3000`) |
+| `api` | REST API, Swagger (`/docs`), queue dashboard (`/queues`), inbox WebSocket (`/inbox`) | Only from the server itself, on port `3000`; the outside world reaches it through HTTPS ([section 6](#6-https)) |
 | `worker` | Sends notifications. Run several with `--scale worker=3` | No |
 | `migrate` | Applies database migrations on every start, then exits. The API waits for it | No |
 | `postgres`, `mongo`, `redis` | Data. Stored in Docker volumes, survives restarts and updates | **No**, only inside Docker's private network |
@@ -34,11 +34,21 @@ logs are rotated so they can't fill the disk.
 ## 1. What you need
 
 - A Linux server (any VPS works) with **Docker Engine** and the **Docker
-  Compose plugin** (`docker compose version` should print v2.x). Install:
-  https://docs.docker.com/engine/install/
-- **RAM:** the whole stack uses about **600 MB** when idle (API ~180 MB,
-  worker ~110 MB, MongoDB ~120 MB, the rest small). Use at least **1 GB**;
-  **2 GB** is comfortable, more if you run extra workers.
+  Compose plugin**:
+  1. Install them with Docker's guide for your distribution, e.g.
+     [Ubuntu](https://docs.docker.com/engine/install/ubuntu/) (pick yours from
+     https://docs.docker.com/engine/install/). Use the "apt repository"
+     method there, not the convenience script.
+  2. Let your user run Docker without `sudo` (every command below assumes it),
+     then **log out and back in**:
+     ```bash
+     sudo usermod -aG docker $USER
+     ```
+  3. Check: `docker compose version` prints a version (v2 or newer), and
+     `docker ps` works without `sudo`.
+- **RAM:** the whole stack uses about **600 MB** when idle (MongoDB ~300 MB,
+  API ~115 MB, worker ~75 MB, PostgreSQL ~70 MB, Redis ~15 MB). Use at least
+  **1 GB**; **2 GB** is comfortable, more if you run extra workers.
 - **Disk:** a few GB. Notifications are deleted after 30 days and inbox
   messages after 90, so data stays bounded.
 - For HTTPS: a domain name pointing at the server.
@@ -88,11 +98,15 @@ alias nh='docker compose -f docker/docker-compose.prod.yml --env-file .env.produ
 Then:
 
 ```bash
-nh up -d --build      # build the image and start everything (first time: a few minutes)
+nh up -d --build      # build the image and start everything (first time: 5-10 minutes on a small server)
 nh ps                 # all should be "Up", api "(healthy)"; migrate "Exited (0)" is correct
 curl http://localhost:3000/health
 # → {"status":"ok","services":{"postgres":"up","mongo":"up","redis":"up"}}
 ```
+
+The API answers only on the server itself for now (`API_BIND=127.0.0.1`).
+That's on purpose: it's reached from outside through HTTPS, set up in
+[section 6](#6-https).
 
 ## 5. Create the admin account and an API key
 
@@ -125,10 +139,10 @@ would travel unencrypted. Two options:
 
 1. Point your domain's DNS **A record** at the server (e.g. `notify.example.com`).
 2. Open ports **80** and **443** in the server's firewall.
-3. In `.env.production`:
+3. In `.env.production`, uncomment and set these two lines (keep
+   `API_BIND=127.0.0.1`, so the API is reachable only through Caddy):
    ```bash
    DOMAIN=notify.example.com
-   API_BIND=127.0.0.1    # the API is then reachable only through Caddy
    TRUST_PROXY=true      # rate limits use the client's IP, not Caddy's
    ```
 4. Start with the `https` profile:
@@ -143,8 +157,12 @@ too.
 
 ### Option B: your own reverse proxy
 
-Already running nginx, Traefik or a cloud load balancer? Keep `API_BIND=127.0.0.1`
-(if the proxy is on the same machine) and point it at port `3000`. It must
+Already running nginx, Traefik or a cloud load balancer? If the proxy is on
+the same machine, keep `API_BIND=127.0.0.1` and point it at port `3000`. If
+it's on **another** machine, set `API_BIND=0.0.0.0` and allow port `3000`
+only from the proxy, in your cloud provider's firewall or security group:
+Docker's published ports **bypass firewalls on the server itself** such as
+`ufw`, so a `ufw` rule won't close port 3000. It must
 pass **WebSocket upgrades** (for the inbox); see the nginx example in
 [Scaling](scaling.md#5-step-3-run-more-api-instances). Set `TRUST_PROXY=true`
 and make sure the proxy sets `X-Forwarded-For`, so the
@@ -204,8 +222,8 @@ server. Test a restore once, before you need it.
 ## 10. Security checklist
 
 - [ ] All passwords and secrets in `.env.production` are long and random; the file is `chmod 600`
-- [ ] HTTPS in front of the API ([section 6](#6-https)), with `API_BIND=127.0.0.1` and `TRUST_PROXY=true`
-- [ ] Server firewall: only 22 (SSH), 80 and 443 open
+- [ ] HTTPS in front of the API ([section 6](#6-https)), with `API_BIND=127.0.0.1` (the default) and `TRUST_PROXY=true`
+- [ ] Server firewall: only 22 (SSH), 80 and 443 open. Docker-published ports bypass `ufw`, so this doesn't close port 3000: `API_BIND=127.0.0.1` does
 - [ ] Admin account created right after the first start; `SIGNUP_ENABLED=false`
 - [ ] `CORS_ORIGINS` lists only your app(s), not `*`
 - [ ] `BULL_BOARD_PASSWORD` set if you use the dashboard; consider `SWAGGER_ENABLED=false`
@@ -218,9 +236,13 @@ user, logs are rotated, and login, signup and sending are
 
 ## 11. Troubleshooting
 
-**`nh up` says "Set POSTGRES_PASSWORD in .env.production"**: a required
-password is missing, or you forgot `--env-file .env.production` (use the
-`nh` alias).
+**`nh up` says "required variable ..._PASSWORD is missing a value: Set
+..._PASSWORD in .env.production"**: that password is missing, or you forgot
+`--env-file .env.production` (use the `nh` alias).
+
+**`permission denied while trying to connect to the docker API`**: your user
+isn't in the `docker` group yet. Run `sudo usermod -aG docker $USER`, then log
+out and back in ([section 1](#1-what-you-need)).
 
 **`migrate` exited with an error / the API never starts**: `nh logs migrate`.
 Usually the database password doesn't match (next item).
