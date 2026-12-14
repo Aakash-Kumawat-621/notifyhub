@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bell, NotifyHubProvider, useNotifications, type Theme } from '@notifyhub/react';
+import { Bell, NotifyHubProvider, useNotifications, type Theme } from '@notifyhubjs/react';
 
 // Your backend creates the token with its API key (see server.mjs).
 const getToken = () => fetch('/api/inbox-token').then((r) => r.json());

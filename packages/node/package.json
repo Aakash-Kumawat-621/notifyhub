@@ -1,5 +1,5 @@
 {
-  "name": "@notifyhub/node",
+  "name": "@notifyhubjs/node",
   "version": "0.1.0",
   "description": "Node.js client for NotifyHub, the self-hosted notification platform: send email and in-app notifications with one call.",
   "license": "MIT",

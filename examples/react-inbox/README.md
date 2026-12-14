@@ -1,8 +1,8 @@
 # NotifyHub React inbox example
 
-A Vite + React page with a live notification bell (`@notifyhub/react`), and a
+A Vite + React page with a live notification bell (`@notifyhubjs/react`), and a
 tiny backend (`server.mjs`) that creates subscriber tokens and sends test
-notifications with the Node SDK (`@notifyhub/node`).
+notifications with the Node SDK (`@notifyhubjs/node`).
 
 ## Run it
 

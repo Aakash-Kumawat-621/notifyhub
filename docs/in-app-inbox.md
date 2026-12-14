@@ -91,7 +91,7 @@ curl -X POST http://localhost:3000/v1/inbox/tokens \
 For example, in an Express backend with the [Node SDK](../packages/node/README.md):
 
 ```js
-import { NotifyHub } from '@notifyhub/node';
+import { NotifyHub } from '@notifyhubjs/node';
 const nh = new NotifyHub({ apiKey: process.env.NOTIFYHUB_API_KEY, baseUrl: NOTIFYHUB_URL });
 
 app.get('/api/inbox-token', requireLogin, async (req, res) => {
@@ -115,18 +115,18 @@ disconnects. Fetch a new token and reconnect.
 
 ## 4. Show the inbox in the browser
 
-### With React: `@notifyhub/react` (recommended)
+### With React: `@notifyhubjs/react` (recommended)
 
-[`@notifyhub/react`](../packages/react/README.md) gives you a ready-made bell
+[`@notifyhubjs/react`](../packages/react/README.md) gives you a ready-made bell
 with a live unread badge and the inbox list. It handles the REST calls, the
 WebSocket, token refresh and reconnects for you:
 
 ```bash
-npm install @notifyhub/react
+npm install @notifyhubjs/react
 ```
 
 ```tsx
-import { Bell, NotifyHubProvider } from '@notifyhub/react';
+import { Bell, NotifyHubProvider } from '@notifyhubjs/react';
 
 // Your backend's token endpoint from step 3.
 const getToken = () => fetch('/api/inbox-token').then((r) => r.json());
