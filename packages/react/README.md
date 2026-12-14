@@ -1,4 +1,4 @@
-# notifyhub-react
+# @notifyhub/react
 
 A live notification inbox for React apps, powered by
 [NotifyHub](https://github.com/imanali2237/notifyhub), the open-source,
@@ -13,7 +13,7 @@ self-hosted notification platform.
 - Tokens refresh on their own; reconnects after network loss
 
 ```bash
-npm install notifyhub-react
+npm install @notifyhub/react
 ```
 
 React 18 or 19. Works with Vite, Next.js (App Router and Pages), Remix and
@@ -32,10 +32,10 @@ browser ──────────── REST + WebSocket with the token ─
 
 ### 1. Your backend: a token endpoint
 
-With the [Node SDK](../node/README.md) (`npm install notifyhub`):
+With the [Node SDK](../node/README.md) (`npm install @notifyhub/node`):
 
 ```ts
-import { NotifyHub } from 'notifyhub';
+import { NotifyHub } from '@notifyhub/node';
 
 const nh = new NotifyHub({ apiKey: process.env.NOTIFYHUB_API_KEY!, baseUrl: 'https://notify.example.com' });
 
@@ -50,7 +50,7 @@ notifications to.
 ### 2. Your React app: the provider and the bell
 
 ```tsx
-import { Bell, NotifyHubProvider } from 'notifyhub-react';
+import { Bell, NotifyHubProvider } from '@notifyhub/react';
 
 const getToken = () => fetch('/api/inbox-token').then((r) => r.json());
 
@@ -123,7 +123,7 @@ unread dots, relative times, **Mark all as read** and **Load more**.
 ## Hooks: build your own UI
 
 ```tsx
-import { useNotifications, useUnreadCount } from 'notifyhub-react';
+import { useNotifications, useUnreadCount } from '@notifyhub/react';
 
 function MyBadge() {
   const unread = useUnreadCount();
@@ -201,7 +201,7 @@ The built-in rules use `:where()`, so your own selectors (`.nh-item`,
 The framework-agnostic core is exported too:
 
 ```ts
-import { InboxClient } from 'notifyhub-react';
+import { InboxClient } from '@notifyhub/react';
 
 const inbox = new InboxClient({ baseUrl: 'https://notify.example.com', getToken });
 inbox.subscribe(() => render(inbox.getState())); // { messages, unreadCount, status, connected, ... }

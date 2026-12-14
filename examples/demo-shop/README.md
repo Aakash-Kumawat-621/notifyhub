@@ -9,7 +9,7 @@ sends an order email **and** rings the in-app bell.
   [Node SDK](../../packages/node/README.md) to send the order notifications
   and create inbox tokens.
 - **Frontend** (`src/`, React + Vite): the shop, with the
-  [`<Bell />`](../../packages/react/README.md) from `notifyhub-react` in the header.
+  [`<Bell />`](../../packages/react/README.md) from `@notifyhub/react` in the header.
 
 ## Run it
 

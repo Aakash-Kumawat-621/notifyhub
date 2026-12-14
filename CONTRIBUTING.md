@@ -22,7 +22,7 @@ to two is what keeps it small, reliable and easy to self-host.
 | New **email providers** (Amazon SES, Mailgun, Postmark…): see [Adding an email provider](docs/contributing/adding-a-provider.md) | New **channels**: SMS, push, chat apps (Telegram, Slack, WhatsApp…) |
 | Bug fixes, tests, performance, accessibility | Features that need a hosted service: NotifyHub is self-hosted only |
 | Docs: clearer guides, fixes, examples | |
-| Improvements to the in-app inbox, the Node SDK and `notifyhub-react` | |
+| Improvements to the in-app inbox, the Node SDK and `@notifyhub/react` | |
 
 Planning something big (a new feature, a new dependency, a change to the API)?
 Open a feature request first, so we can agree on the approach before you
@@ -50,8 +50,8 @@ run the [demo shop](examples/demo-shop).
 | Folder | What | Its own checks |
 |---|---|---|
 | `src/`, `test/` | The server: API and worker (NestJS) | From the repository root |
-| `packages/node/` | The `notifyhub` Node SDK | `npm install` and the scripts below, inside the folder |
-| `packages/react/` | `notifyhub-react`: `<Bell />`, `<Inbox />`, hooks | Same |
+| `packages/node/` | The `@notifyhub/node` Node SDK | `npm install` and the scripts below, inside the folder |
+| `packages/react/` | `@notifyhub/react`: `<Bell />`, `<Inbox />`, hooks | Same |
 | `examples/` | Demo shop, React inbox example, one-file inbox page | See each example's README |
 | `docs/` | The guides | |
 

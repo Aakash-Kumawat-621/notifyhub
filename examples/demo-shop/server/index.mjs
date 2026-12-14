@@ -1,6 +1,6 @@
 // Starts the shop's backend. Settings come from .env (see .env.example);
 // `npm run setup` writes them for you.
-import { NotifyHub } from 'notifyhub';
+import { NotifyHub } from '@notifyhub/node';
 import { createApp } from './app.mjs';
 
 const {

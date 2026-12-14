@@ -16,9 +16,9 @@ your own server; your apps send notifications through its API.
 | [Self-hosting in production](self-hosting.md) | Deploy on a server with Docker: one command, HTTPS, updates, backups, security |
 | [Email providers](email-providers.md) | Connect Gmail, Brevo or any SMTP server; use **several providers with automatic failover** |
 | [In-app inbox](in-app-inbox.md) | Show a live notification inbox (bell icon) inside your own app |
-| [React inbox](../packages/react/README.md) | Drop `<Bell />` into a React app with `notifyhub-react`: theming, hooks, accessibility |
+| [React inbox](../packages/react/README.md) | Drop `<Bell />` into a React app with `@notifyhub/react`: theming, hooks, accessibility |
 | [Sending notifications](sending-notifications.md) | Call the API from your app: endpoints, templates, idempotency, tracking delivery, errors |
-| [Node SDK](../packages/node/README.md) | Send from Node.js with the typed `notifyhub` client instead of raw HTTP |
+| [Node SDK](../packages/node/README.md) | Send from Node.js with the typed `@notifyhub/node` client instead of raw HTTP |
 | [Configuration reference](configuration.md) | Look up **every** `.env` setting, its default and what it does |
 | [Queues and workers](queues-and-workers.md) | Understand retries, the queue dashboard, concurrency and scaling |
 | [Scaling](scaling.md) | Handle more traffic: tuning, more workers, more API instances, load balancer, capacity planning, measured performance |
@@ -35,12 +35,12 @@ your own server; your apps send notifications through its API.
 | Email | ✅ `POST /v1/events/trigger` and `POST /v1/email/send` |
 | Email providers | ✅ SMTP (Gmail, Mailpit, any server), Brevo — with failover |
 | In-app inbox | ✅ `POST /v1/in-app/send`, subscriber tokens, inbox API, live WebSocket (`/inbox`), demo pages |
-| React inbox | ✅ `notifyhub-react` in [`packages/react`](../packages/react): `<Bell />`, `<Inbox />`, hooks, themes, token refresh, [on npm](https://www.npmjs.com/package/notifyhub-react) |
+| React inbox | ✅ `@notifyhub/react` in [`packages/react`](../packages/react): `<Bell />`, `<Inbox />`, hooks, themes, token refresh, [on npm](https://www.npmjs.com/package/@notifyhub/react) |
 | Reliability | Queue per channel, retries with exponential backoff, dead-letter queue, idempotency keys |
 | Security checks | ✅ CodeQL scanning on every pull request; Dependabot updates (releases 14+ days old, advisories right away); see [SECURITY.md](../SECURITY.md) |
 | Tracking | `GET /v1/notifications/:id` with full status history |
 | Tools | Swagger docs (`/docs`), queue dashboard (`/queues`), Mailpit (`:8025`) |
-| Node SDK | ✅ `notifyhub` in [`packages/node`](../packages/node): sends, tracking, inbox tokens, typed errors, safe retries, [on npm](https://www.npmjs.com/package/notifyhub) |
+| Node SDK | ✅ `@notifyhub/node` in [`packages/node`](../packages/node): sends, tracking, inbox tokens, typed errors, safe retries, [on npm](https://www.npmjs.com/package/@notifyhub/node) |
 | Examples | ✅ [Demo shop](../examples/demo-shop) (email + bell from one call, tested end to end in CI), [React inbox](../examples/react-inbox), [one-file inbox page](../examples/inbox-demo/index.html) |
 | Quality | ✅ CI on every pull request: lint, formatting, typecheck, unit + e2e tests, production Docker stack, Node and React SDKs, demo shop ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) |
 | Deployment | ✅ Production Docker image + compose file, automatic migrations, optional HTTPS (Caddy), backups |

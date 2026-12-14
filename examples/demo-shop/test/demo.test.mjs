@@ -4,12 +4,12 @@
 //   npm test        # reads NOTIFYHUB_URL / NOTIFYHUB_API_KEY from .env
 //
 // It runs the shop's real backend (Node SDK), connects to the inbox the way
-// the page does (notifyhub-react's InboxClient, over the WebSocket), buys
+// the page does (@notifyhub/react's InboxClient, over the WebSocket), buys
 // something, and checks that the email reached Mailpit and the bell rang.
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { NotifyHub } from 'notifyhub';
-import { InboxClient } from 'notifyhub-react';
+import { NotifyHub } from '@notifyhub/node';
+import { InboxClient } from '@notifyhub/react';
 import { createApp } from '../server/app.mjs';
 
 const {
