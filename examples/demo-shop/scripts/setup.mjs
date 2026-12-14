@@ -217,7 +217,6 @@ function askHidden(prompt) {
   });
 }
 
-/** The .env file's text, or '' if there is none yet. */
 function readEnvText() {
   try {
     return readFileSync(ENV_FILE, 'utf8');
