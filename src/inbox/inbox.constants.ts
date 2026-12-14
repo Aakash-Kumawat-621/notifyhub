@@ -12,8 +12,6 @@ export const INBOX_SOCKET_EVENTS = {
   message: 'notification',
   /** The unread count changed (e.g. read in another tab): { unreadCount } */
   unreadCount: 'unread_count',
-  /** Connection refused (bad/expired token): { message } */
-  error: 'inbox_error',
 } as const;
 
 /** Page size of GET /v1/inbox/messages. */
