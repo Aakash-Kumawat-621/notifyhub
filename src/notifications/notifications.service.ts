@@ -59,8 +59,12 @@ export class NotificationsService {
   }
 
   findByIdempotencyKey(tenantId: string, idempotencyKey: string) {
+    // $eq: the client's key is matched as a value, never read as a query operator.
     return this.model
-      .find({ tenantId, idempotencyKey }, DUPLICATE_PROJECTION)
+      .find(
+        { tenantId, idempotencyKey: { $eq: idempotencyKey } },
+        DUPLICATE_PROJECTION,
+      )
       .lean();
   }
 
