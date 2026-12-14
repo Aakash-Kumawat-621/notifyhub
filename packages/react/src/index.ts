@@ -21,6 +21,8 @@ export type {
   GetToken,
   InboxClientOptions,
   InboxMessage,
+  InboxSocket,
   InboxState,
+  SocketFactory,
   TokenResult,
 } from './core/types.js';

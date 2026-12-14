@@ -96,7 +96,7 @@ describe('constructor', () => {
 
   it('drops trailing slashes from baseUrl, quickly even for very many', async () => {
     const { fetch, calls } = mockFetch({ body: QUEUED });
-    // The old /\/+$/ took ~10 s on this (many slashes, then not the end).
+    // A regex like /\/+$/ takes seconds on this input (many slashes, then not the end).
     const started = performance.now();
     new NotifyHub({
       apiKey: 'k',

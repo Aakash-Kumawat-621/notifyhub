@@ -23,10 +23,8 @@ async function bootstrap() {
     }),
   );
 
-  // Security headers on every response: a Content-Security-Policy for the
-  // HTML pages (API docs, queue dashboard), nosniff, frame blocking (no
-  // clickjacking), HSTS, and no X-Powered-By banner. The defaults allow
-  // everything those pages load (their own scripts, Google Fonts).
+  // Security headers (CSP, nosniff, frame blocking, HSTS, no X-Powered-By).
+  // The default CSP allows everything the API docs and queue dashboard load.
   // upgrade-insecure-requests is left out: it would break those pages on a
   // server reached over plain http (local, or an internal network).
   app.use(

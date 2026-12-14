@@ -64,7 +64,7 @@ export class EventsService {
       ? `${IDEMPOTENCY_KEY_PREFIX}:${ctx.tenantId}:${dto.idempotencyKey}`
       : null;
 
-    // ── Guard 1: Redis SET NX — only the first request with this key wins ──
+    // Guard 1: Redis SET NX, so only the first request with this key wins.
     if (idemKey) {
       const duplicate = await this.claimIdempotencyKey(
         ctx.tenantId,
@@ -75,7 +75,6 @@ export class EventsService {
       if (duplicate) return duplicate;
     }
 
-    // ── Save one notification per channel (status: queued) ──
     const inputs: CreateNotificationInput[] = contents.map(
       ({ channel, content }) => ({
         _id: new Types.ObjectId(),
@@ -94,7 +93,7 @@ export class EventsService {
     try {
       await this.notifications.createMany(inputs);
     } catch (err) {
-      // ── Guard 2: unique index in Mongo (e.g. the Redis key had expired/was lost) ──
+      // Guard 2: Mongo's unique index, if the Redis key expired or was lost.
       if ((err as { code?: number }).code === MONGO_DUPLICATE_KEY_ERROR) {
         return this.duplicate(ctx.tenantId, dto, null);
       }
@@ -102,7 +101,6 @@ export class EventsService {
       throw err;
     }
 
-    // ── Enqueue each notification on its channel's queue (in parallel) ──
     try {
       await Promise.all(
         inputs.map(({ _id, channel }) =>
@@ -189,7 +187,6 @@ export class EventsService {
     ) as ChannelContent;
   }
 
-  /** Generic checks, driven by the channel's handler. */
   private validateChannel(
     channel: Channel,
     dto: TriggerEventDto,
@@ -197,25 +194,21 @@ export class EventsService {
   ): void {
     const handler = CHANNEL_HANDLERS[channel];
 
-    // 0. The operator configured at least one provider for this channel.
     if (!this.providers.isEnabled(channel)) {
       throw new BadRequestException(
         `The ${channel} channel is not enabled on this server`,
       );
     }
 
-    // 1. The recipient has the address this channel needs (email, subscriberId...).
     if (!dto.to[handler.recipientField]) {
       throw new BadRequestException(
         `to.${handler.recipientField} is required for the ${channel} channel`,
       );
     }
 
-    // 2. Channel-specific content rules.
     const error = handler.validateContent(content);
     if (error) throw new BadRequestException(error);
 
-    // 3. Every template field parses.
     for (const field of Object.keys(handler.templateFields)) {
       const template = content[field];
       if (template === undefined) continue;

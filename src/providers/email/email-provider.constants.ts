@@ -12,8 +12,6 @@ export const EMAIL_PROVIDER_REQUIRED_SETTINGS = {
   brevo: ['BREVO_API_KEY', 'BREVO_FROM'],
 } as const satisfies Record<EmailProviderId, readonly string[]>;
 
-// ── SMTP ──
-
 /** nodemailer error codes for a malformed sender/recipient → the message is the problem. */
 export const SMTP_MESSAGE_ERROR_CODES = ['EENVELOPE'];
 /** nodemailer error code when login to the SMTP server fails → this provider is misconfigured. */
@@ -29,8 +27,6 @@ export const SMTP_MAILBOX_RESPONSE_CODES = [550, 551, 553];
  * PROVIDER's problem — another provider may still deliver it.
  */
 export const SMTP_MESSAGE_STATUS_SUBJECTS = [1, 2, 6];
-
-// ── Brevo ──
 
 /** https://developers.brevo.com/reference/sendtransacemail */
 export const BREVO_SEND_URL = 'https://api.brevo.com/v3/smtp/email';

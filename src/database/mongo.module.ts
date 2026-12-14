@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import type { Env } from '../config/env.js';
 
-/** MongoDB connection (notification logs, later the in-app feed). Shared by API + worker. */
+/** MongoDB connection (notification logs, in-app inbox). Shared by API + worker. */
 @Module({
   imports: [
     MongooseModule.forRootAsync({

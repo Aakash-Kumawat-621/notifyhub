@@ -356,7 +356,7 @@ function toError(err: unknown): Error {
   return err instanceof Error ? err : new Error(String(err));
 }
 
-/** Drops trailing slashes. A loop, not /\/+$/: no slow cases on odd input. */
+/** Drops trailing slashes. A loop, because a regex like /\/+$/ can be very slow on odd input. */
 function trimTrailingSlashes(url: string): string {
   let end = url.length;
   while (end > 0 && url[end - 1] === '/') end--;

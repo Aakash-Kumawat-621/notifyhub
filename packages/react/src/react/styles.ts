@@ -37,6 +37,7 @@ const DARK = `
   color-scheme: dark;
 `;
 
+/** The default CSS. Include it yourself when using `injectStyles={false}`. */
 export const styles = `
 :where(.nh-root) {${LIGHT}
   --nh-radius: 12px;

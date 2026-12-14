@@ -93,7 +93,6 @@ export abstract class ChannelProcessor
 
     await this.notifications.markProcessing(notificationId, attempt);
 
-    // 1. Render the channel's templates with the payload (+ {{subscriber.*}}).
     let rendered: ChannelContent;
     try {
       rendered = renderTemplates(notification.content, handler.templateFields, {
@@ -107,7 +106,6 @@ export abstract class ChannelProcessor
     const invalid = handler.validateRendered?.(rendered);
     if (invalid) return fail(invalid);
 
-    // 2. Send through the channel's providers, in the operator's failover order.
     const result = await this.providers.send(
       this.channel,
       handler.buildMessage(address, rendered, {
@@ -122,7 +120,6 @@ export abstract class ChannelProcessor
       );
     }
 
-    // 3a. Success (possibly on a fallback provider)
     if (result.success) {
       await this.notifications.markSent(
         notificationId,
@@ -141,7 +138,7 @@ export abstract class ChannelProcessor
       };
     }
 
-    // 3b. Every provider failed: give up, or let BullMQ retry the whole chain later
+    // Every provider failed: give up, or let BullMQ retry the whole chain later.
     if (!result.retryable || attempt >= maxAttempts) return fail(result.error);
 
     await this.notifications.markRetrying(

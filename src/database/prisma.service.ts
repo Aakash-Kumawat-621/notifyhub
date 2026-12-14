@@ -9,10 +9,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client.js';
 import type { Env } from '../config/env.js';
 
-/**
- * The Postgres client, injectable anywhere: `constructor(private prisma: PrismaService) {}`
- * then `this.prisma.tenant.findMany()` once models exist.
- */
+/** The Postgres client. Inject it anywhere: `constructor(private prisma: PrismaService) {}` */
 @Injectable()
 export class PrismaService
   extends PrismaClient

@@ -12,7 +12,7 @@ import { REDIS } from './redis.constants.js';
 
 /**
  * Shared Redis connection for OTPs, idempotency keys, rate limiting, etc.
- * (BullMQ will get its own connections later — it needs blocking commands.)
+ * BullMQ opens its own connections because it needs blocking commands.
  */
 @Global()
 @Module({

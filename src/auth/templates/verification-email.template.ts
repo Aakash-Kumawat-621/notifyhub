@@ -1,6 +1,5 @@
 import type { MailMessage } from '../../mail/mail.interfaces.js';
 
-/** The email sent after signup with the verification code. */
 export function verificationEmail(
   to: string,
   code: string,
