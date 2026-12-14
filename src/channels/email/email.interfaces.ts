@@ -1,4 +1,4 @@
-/** What every email provider (SMTP, Brevo, Gmail...) receives. */
+/** What every email provider (SMTP, Brevo...) receives. */
 export interface EmailMessage {
   to: string;
   subject: string;

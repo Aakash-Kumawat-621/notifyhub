@@ -40,6 +40,6 @@ export function buildEnabledProviders(
     providers.push(new InboxProvider(deps.inbox, deps.inboxRealtime));
   }
 
-  // New channel → add its providers here, e.g. ...config.get('SMS_PROVIDERS')
+  // A new channel adds its providers here.
   return providers;
 }

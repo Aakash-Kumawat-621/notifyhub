@@ -1,5 +1,4 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import type { HydratedDocument } from 'mongoose';
 import type { ApiKeyEnvironment } from '../../generated/prisma/client.js';
 import { INBOX_COLLECTION, INBOX_RETENTION_DAYS } from '../inbox.constants.js';
 
@@ -41,7 +40,6 @@ export class InboxMessage {
   updatedAt: Date;
 }
 
-export type InboxMessageDocument = HydratedDocument<InboxMessage>;
 export const InboxMessageSchema = SchemaFactory.createForClass(InboxMessage);
 
 // The feed, newest first (cursor = _id) — also serves "unread only".

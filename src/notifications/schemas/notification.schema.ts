@@ -1,5 +1,4 @@
 import { Prop, Schema, SchemaFactory, raw } from '@nestjs/mongoose';
-import type { HydratedDocument } from 'mongoose';
 import { CHANNELS, type Channel } from '../../channels/channels.constants.js';
 import type { ChannelContent } from '../../channels/channels.interfaces.js';
 import {
@@ -32,7 +31,7 @@ export class Notification {
   @Prop({ type: String, required: true, enum: ['test', 'live'] })
   environment: 'test' | 'live';
 
-  /** Trigger name, e.g. "order-shipped" (becomes the workflow key later). */
+  /** Trigger name, e.g. "order-shipped". */
   @Prop({ type: String, required: true })
   event: string;
 
@@ -75,7 +74,7 @@ export class Notification {
   @Prop({ type: String })
   lastError?: string;
 
-  /** Which provider sent it, 'smtp', 'brevo' or 'inbox'. */
+  /** Which provider sent it: 'smtp', 'brevo' or 'inbox'. */
   @Prop({ type: String })
   provider?: string;
 
@@ -97,19 +96,18 @@ export class Notification {
   updatedAt: Date;
 }
 
-export type NotificationDocument = HydratedDocument<Notification>;
 export const NotificationSchema = SchemaFactory.createForClass(Notification);
 
-// Dashboard: "latest notifications of my tenant"
+// Latest notifications of a tenant.
 NotificationSchema.index({ tenantId: 1, createdAt: -1 });
-// Dashboard filters: "failed emails of subscriber X"
+// Filters, e.g. failed emails of one subscriber.
 NotificationSchema.index({
   tenantId: 1,
   'recipient.subscriberId': 1,
   channel: 1,
   status: 1,
 });
-// "All notifications of this trigger"
+// All notifications of one trigger.
 NotificationSchema.index({ tenantId: 1, transactionId: 1 });
 // Second guard against duplicates (Redis is the first):
 // one notification per tenant + idempotencyKey + channel.
