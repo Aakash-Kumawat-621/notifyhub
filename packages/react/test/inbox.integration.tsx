@@ -8,7 +8,7 @@ const baseUrl = process.env.NOTIFYHUB_URL ?? '';
 const apiKey = process.env.NOTIFYHUB_API_KEY ?? '';
 
 describe.runIf(baseUrl && apiKey)(
-  '@notifyhub/react against a running server',
+  '@notifyhubjs/react against a running server',
   () => {
     const subscriberId = `react-it-${Date.now()}`;
 

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in NotifyHub, the Node SDK or @notifyhub/react doesn't work as described.
+description: Something in NotifyHub, the Node SDK or @notifyhubjs/react doesn't work as described.
 labels: [bug]
 body:
   - type: markdown
@@ -43,7 +43,7 @@ body:
       options:
         - Server (API or worker)
         - Node SDK (notifyhub)
-        - React inbox (@notifyhub/react)
+        - React inbox (@notifyhubjs/react)
         - Docker / self-hosting setup
         - Docs
         - Examples / demo shop

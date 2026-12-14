@@ -8,7 +8,7 @@
 import { randomBytes } from 'node:crypto';
 import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
-import { NotifyHub } from '@notifyhub/node';
+import { NotifyHub } from '@notifyhubjs/node';
 
 const ENV_FILE = new URL('../.env', import.meta.url);
 const env = readEnvFile();

@@ -5,8 +5,8 @@ own server with one Docker command, and send both with one API call.
 
 [![CI](https://github.com/imanali2237/notifyhub/actions/workflows/ci.yml/badge.svg)](https://github.com/imanali2237/notifyhub/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/imanali2237/notifyhub)](https://github.com/imanali2237/notifyhub/releases)
-[![npm: @notifyhub/node](https://img.shields.io/npm/v/@notifyhub/node?label=@notifyhub/node)](https://www.npmjs.com/package/@notifyhub/node)
-[![npm: @notifyhub/react](https://img.shields.io/npm/v/@notifyhub/react?label=@notifyhub/react)](https://www.npmjs.com/package/@notifyhub/react)
+[![npm: @notifyhubjs/node](https://img.shields.io/npm/v/@notifyhubjs/node?label=@notifyhubjs/node)](https://www.npmjs.com/package/@notifyhubjs/node)
+[![npm: @notifyhubjs/react](https://img.shields.io/npm/v/@notifyhubjs/react?label=@notifyhubjs/react)](https://www.npmjs.com/package/@notifyhubjs/react)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <p align="center">
@@ -19,11 +19,11 @@ own server with one Docker command, and send both with one API call.
 ```bash
 git clone https://github.com/imanali2237/notifyhub.git && cd notifyhub
 npm install && cp .env.example .env && npm run dev   # NotifyHub on localhost:3000
-npm install @notifyhub/node                                # then, in your app
+npm install @notifyhubjs/node                                # then, in your app
 ```
 
 ```ts
-import { NotifyHub } from '@notifyhub/node';
+import { NotifyHub } from '@notifyhubjs/node';
 
 const nh = new NotifyHub({
   apiKey: process.env.NOTIFYHUB_API_KEY!,
@@ -51,7 +51,7 @@ add the bell to a React app with [`<Bell />`](packages/react/README.md), or
 
 - **Self-hosted.** Your server, your data, your email provider: credentials stay in your `.env`, and there is no per-message bill.
 - **Delivery you can rely on.** Queues, retries with backoff, failover between email providers (e.g. Brevo, then SMTP), idempotency keys, and the full history of every notification.
-- **A live in-app inbox.** Messages reach your users' browsers instantly over a WebSocket; `@notifyhub/react` gives you a `<Bell />` with an unread badge in one line.
+- **A live in-app inbox.** Messages reach your users' browsers instantly over a WebSocket; `@notifyhubjs/react` gives you a `<Bell />` with an unread badge in one line.
 - **Open source (MIT).** TypeScript, a typed Node SDK, tested end to end in CI, and documented.
 
 <details>
@@ -83,9 +83,9 @@ All endpoints: [Sending notifications](docs/sending-notifications.md), or the Sw
 | [Self-hosting in production](docs/self-hosting.md) | Docker deployment: one command, HTTPS, updates, backups, security checklist |
 | [Email providers](docs/email-providers.md) | Gmail, Brevo, any SMTP server — and **several providers with automatic failover** |
 | [In-app inbox](docs/in-app-inbox.md) | A live notification inbox (bell icon) inside your own app |
-| [React inbox](packages/react/README.md) | `@notifyhub/react`: `<Bell />`, `<Inbox />` and hooks |
+| [React inbox](packages/react/README.md) | `@notifyhubjs/react`: `<Bell />`, `<Inbox />` and hooks |
 | [Sending notifications](docs/sending-notifications.md) | Endpoints, templates, idempotency, tracking delivery, errors |
-| [Node SDK](packages/node/README.md) | The `@notifyhub/node` client: typed sends, retries, errors, inbox tokens |
+| [Node SDK](packages/node/README.md) | The `@notifyhubjs/node` client: typed sends, retries, errors, inbox tokens |
 | [Configuration reference](docs/configuration.md) | Every `.env` setting with its default |
 | [Queues and workers](docs/queues-and-workers.md) | Retries, the queue dashboard, concurrency |
 | [Scaling](docs/scaling.md) | More workers and API instances, load balancing, capacity planning — **tested at 20,000 notifications/min** |
@@ -103,7 +103,7 @@ All endpoints: [Sending notifications](docs/sending-notifications.md), or the Sw
 - **Email** through **SMTP** (Gmail, any server, Mailpit for local testing) and **Brevo**
 - **Provider failover** — list providers in order (`EMAIL_PROVIDERS=brevo,smtp`); if one fails, the next takes over
 - **In-app inbox** — messages appear **instantly** in your app over a WebSocket (Socket.IO + Redis), with an inbox API (list, unread count, mark read), secure per-user tokens and a [demo page](examples/inbox-demo/index.html)
-- **React inbox** — [`@notifyhub/react`](packages/react): drop in `<Bell />` for a live unread badge and inbox list; light/dark themes, accessible, token refresh and reconnects built in, plus hooks for your own UI ([example app](examples/react-inbox))
+- **React inbox** — [`@notifyhubjs/react`](packages/react): drop in `<Bell />` for a live unread badge and inbox list; light/dark themes, accessible, token refresh and reconnects built in, plus hooks for your own UI ([example app](examples/react-inbox))
 - **Reliable delivery** — queue per channel, retries with exponential backoff, dead-letter queue, idempotency keys
 - **Scales out** — run more workers or API instances with the same `.env`; load-tested at 20,000 notifications/min on a laptop ([details](docs/scaling.md#8-measured-performance))
 - **Delivery tracking** — every notification's status and full history
@@ -113,7 +113,7 @@ All endpoints: [Sending notifications](docs/sending-notifications.md), or the Sw
 - **Everything configurable via `.env`**, validated at startup
 - **Built-in tools** — Swagger API docs, queue dashboard (Bull Board), Mailpit test inbox
 - **Plug-and-play email providers** — a new email service (e.g. SES) is one class + one line
-- **Node SDK** — [`@notifyhub/node`](packages/node): typed client with safe automatic retries, typed errors and inbox tokens; zero dependencies, ESM + CommonJS
+- **Node SDK** — [`@notifyhubjs/node`](packages/node): typed client with safe automatic retries, typed errors and inbox tokens; zero dependencies, ESM + CommonJS
 
 **Channels:** NotifyHub focuses on **email** and **in-app** only. SMS, push and chat apps are out of scope.
 
@@ -218,9 +218,9 @@ and requests are still accepted while workers are down.
 ├── docs/                       # Guides (start at docs/README.md)
 ├── examples/demo-shop/         # Demo: Buy sends an email and rings the bell (Express + React)
 ├── examples/inbox-demo/        # One-file live inbox page
-├── examples/react-inbox/       # Vite + React app using @notifyhub/react
-├── packages/node/              # Node SDK: the `@notifyhub/node` npm package
-├── packages/react/             # React inbox: the `@notifyhub/react` npm package
+├── examples/react-inbox/       # Vite + React app using @notifyhubjs/react
+├── packages/node/              # Node SDK: the `@notifyhubjs/node` npm package
+├── packages/react/             # React inbox: the `@notifyhubjs/react` npm package
 ├── prisma/                     # PostgreSQL schema + migrations
 ├── src/
 │   ├── main.ts / worker.ts     # The two entry points: API and worker
@@ -259,9 +259,9 @@ and requests are still accepted while workers are down.
 - [x] **Foundation:** Docker Compose, accounts + API keys, Swagger
 - [x] **Async and reliable:** worker, BullMQ queues, retries + backoff, dead-letter queue, Bull Board, idempotency, status history
 - [x] **Channels and providers:** provider registry, SMTP + Brevo with failover, in-app inbox (email and in-app are the only channels)
-- [x] **In-app and real-time:** Socket.IO gateway, inbox API, `@notifyhub/react` (`<Bell />`, `<Inbox />`, hooks)
+- [x] **In-app and real-time:** Socket.IO gateway, inbox API, `@notifyhubjs/react` (`<Bell />`, `<Inbox />`, hooks)
 - [ ] **Smart features:** subscribers, workflows, delays, digests, preferences, quiet hours, ~~rate limiting~~ ✅, outbound webhooks
-- [ ] **Dashboard and SDK:** Next.js dashboard, template editor, logs explorer, ~~`@notifyhub/node` (Node SDK)~~ ✅ and ~~`@notifyhub/react`~~ ✅ (on npm), ~~demo app~~ ✅
+- [ ] **Dashboard and SDK:** Next.js dashboard, template editor, logs explorer, ~~`@notifyhubjs/node` (Node SDK)~~ ✅ and ~~`@notifyhubjs/react`~~ ✅ (on npm), ~~demo app~~ ✅
 - [ ] **Production polish:** ~~production Docker Compose + self-hosting guide~~ ✅, ~~load tests~~ ✅, ~~CI~~ ✅, OpenTelemetry, metrics, structured logging
 
 ---

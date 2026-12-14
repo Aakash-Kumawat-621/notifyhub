@@ -220,9 +220,9 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/fresh" && cd "$RUNNER_TEMP/fresh"
           npm init -y > /dev/null
-          npm install "$RUNNER_TEMP"/notifyhub-node-*.tgz
-          node --input-type=module -e "import { NotifyHub, ValidationError } from '@notifyhub/node'; if (typeof NotifyHub !== 'function' || typeof ValidationError !== 'function') process.exit(1)"
-          node -e "const { NotifyHub } = require('@notifyhub/node'); if (typeof NotifyHub !== 'function') process.exit(1)"
+          npm install "$RUNNER_TEMP"/notifyhubjs-node-*.tgz
+          node --input-type=module -e "import { NotifyHub, ValidationError } from '@notifyhubjs/node'; if (typeof NotifyHub !== 'function' || typeof ValidationError !== 'function') process.exit(1)"
+          node -e "const { NotifyHub } = require('@notifyhubjs/node'); if (typeof NotifyHub !== 'function') process.exit(1)"
 
       - name: Start the API and worker
         working-directory: .
@@ -363,7 +363,7 @@ jobs:
         run: tail -n 100 "$RUNNER_TEMP/api.log" "$RUNNER_TEMP/worker.log"
 
   # The demo shop (examples/demo-shop) end to end: its backend uses the Node
-  # SDK, its inbox uses @notifyhub/react, and one "Buy" must deliver an email
+  # SDK, its inbox uses @notifyhubjs/react, and one "Buy" must deliver an email
   # (to Mailpit) and a live in-app message.
   demo:
     name: Demo shop
