@@ -1,6 +1,5 @@
 import type { OtpPurpose } from '../otp/otp.interfaces.js';
 
-/** OTP purpose used for signup email verification. */
 export const EMAIL_VERIFICATION_OTP_PURPOSE: OtpPurpose = 'verify-email';
 
 /**

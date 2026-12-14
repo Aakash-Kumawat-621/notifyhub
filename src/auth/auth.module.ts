@@ -19,7 +19,6 @@ type JwtExpiresIn = NonNullable<JwtModuleOptions['signOptions']>['expiresIn'];
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>): JwtModuleOptions => ({
         secret: config.get('JWT_SECRET'),
-        // e.g. "8h" — the token stops working after this
         signOptions: {
           algorithm: JWT_ALGORITHM,
           expiresIn: config.get('JWT_EXPIRES_IN') as JwtExpiresIn,

@@ -59,10 +59,7 @@ export class HealthController {
     return { status: 'ok', services };
   }
 
-  /**
-   * Without the timeout a dead service can hang the request forever
-   * (e.g. ioredis queues commands while it waits to reconnect).
-   */
+  /** Without the timeout, a dead service could hang the request forever. */
   private async probe(fn: () => Promise<unknown>): Promise<ServiceStatus> {
     try {
       await withTimeout(fn(), this.config.get('HEALTH_PROBE_TIMEOUT_MS'));

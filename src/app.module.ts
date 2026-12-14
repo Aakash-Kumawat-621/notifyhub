@@ -17,7 +17,7 @@ import { RedisModule } from './redis/redis.module.js';
     // ── Infrastructure ──
     AppConfigModule, // .env, validated with zod
     PrismaModule, // PostgreSQL (config data)
-    MongoModule, // MongoDB (notification logs)
+    MongoModule, // MongoDB (notification logs, in-app inbox)
     RedisModule, // Redis (OTPs, idempotency, rate limits)
     RateLimitModule, // @RateLimit() on routes, counters in Redis
 

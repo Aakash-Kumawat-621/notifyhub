@@ -107,7 +107,6 @@ export class AuthService {
     };
   }
 
-  /** Checks email + password and returns a signed JWT. */
   async login({ email, password }: LoginDto) {
     const user = await this.prisma.user.findUnique({
       where: { email },
@@ -149,7 +148,6 @@ export class AuthService {
     };
   }
 
-  /** The logged-in user's profile (used by GET /v1/auth/me). */
   async me(userId: string): Promise<PublicAccount> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
